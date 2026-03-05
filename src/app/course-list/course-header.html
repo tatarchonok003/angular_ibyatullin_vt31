@@ -1,0 +1,7 @@
+<div [ngSwitch]="selectedCategory" class="category-header">
+  <p *ngSwitchCase="'all'">Все курсы</p>
+  <p *ngSwitchCase="'beginner'">Курсы для начинающих</p>
+  <p *ngSwitchCase="'intermediate'">Курсы среднего уровня</p>
+  <p *ngSwitchCase="'advanced'">Продвинутые курсы</p>
+  <p *ngSwitchDefault>Курсы</p>
+</div>

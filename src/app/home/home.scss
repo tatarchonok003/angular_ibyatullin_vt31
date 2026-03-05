@@ -1,0 +1,70 @@
+.info-stand {
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.info-stand h1 {
+  color: #fcb900;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.info-stand p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+.work-logo {
+  width: 150px;
+  height: auto;
+}
+
+/* Стили для чата комментариев */
+.chat-container {
+  border: 2px solid #333;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 20px auto;
+  transition: all 0.3s;
+}
+.chat-container.highlight {
+  background-color: #000000;
+}
+.form-group {
+  margin-bottom: 10px;
+}
+.form-control {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.controls {
+  margin: 15px 0;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.comments-list {
+  margin-top: 20px;
+}
+.comment-item {
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+.comment-item p {
+  margin: 5px 0;
+}

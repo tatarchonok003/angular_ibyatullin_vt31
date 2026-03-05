@@ -1,0 +1,28 @@
+<!-- Компонент фильтров с проецированием кнопки сброса -->
+<app-course-filters
+  #filters
+  [(selectedCategory)]="selectedCategory"
+  [(minPrice)]="minPrice"
+  [categoryOptions]="categoryOptions"
+  (filterChange)="applyFilter()">
+
+  <button #resetButton class="reset-btn" (click)="resetFilters()">Сбросить</button>
+</app-course-filters>
+
+<!-- Переключатель режима отображения -->
+<div class="view-toggle">
+  <button [class.active]="viewMode === 'grid'" (click)="toggleViewMode('grid')">Сетка</button>
+  <button [class.active]="viewMode === 'list'" (click)="toggleViewMode('list')">Список</button>
+</div>
+
+<!-- Заголовок с ngSwitch -->
+<app-course-header [selectedCategory]="selectedCategory"></app-course-header>
+
+<!-- Сообщение, если нет курсов -->
+<app-no-courses-message *ngIf="filteredCourses.length === 0"></app-no-courses-message>
+
+<!-- Контейнер со списком курсов -->
+<app-course-list-container
+  [courses]="filteredCourses"
+  [viewMode]="viewMode">
+</app-course-list-container>

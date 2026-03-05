@@ -1,0 +1,3 @@
+<div class="course-list" [ngClass]="{'grid-view': viewMode === 'grid', 'list-view': viewMode === 'list'}">
+  <app-course-card *ngFor="let course of courses" [course]="course"></app-course-card>
+</div>

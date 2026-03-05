@@ -1,0 +1,19 @@
+.course-list {
+  display: grid;
+  gap: 20px;
+
+  &.grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-auto-rows: 1fr;
+  }
+
+  &.list-view {
+    grid-template-columns: 1fr;
+
+    app-course-card {
+      display: block;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  }
+}

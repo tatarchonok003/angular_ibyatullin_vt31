@@ -1,0 +1,68 @@
+.course-card {
+  // Растягиваемся на всю ширину и высоту родительской ячейки сетки
+  width: 100%;
+  height: 100%;
+  
+  // Учитываем padding и border внутри заданных размеров
+  box-sizing: border-box;
+  
+  // Флекс-контейнер для вертикального распределения содержимого
+  display: flex;
+  flex-direction: column;
+  
+  // Визуальное оформление
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #fff;
+  transition: box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  // Изображение курса
+  .course-image {
+    width: 100%;            // на всю ширину карточки
+    height: 150px;          // фиксированная высота для единообразия
+    object-fit: contain;    // сохраняем пропорции, не обрезаем
+    margin-bottom: 12px;
+  }
+
+  // Заголовок курса
+  .course-title {
+  font-size: 1.2rem;
+  margin: 8px 0;
+  color: #333;
+  text-shadow: none;      // убираем любую тень текста
+}
+
+  // Описание курса
+  .course-description {
+    flex: 1;                // занимает всё свободное пространство,
+                            // прижимая футер к низу
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    overflow-y: auto;       // если текста слишком много – появляется прокрутка
+    margin-bottom: 8px;
+  }
+
+  // Нижняя часть карточки (цена + рейтинг)
+  .course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+
+    .course-price {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .course-rating {
+      font-size: 1rem;
+    }
+  }
+}

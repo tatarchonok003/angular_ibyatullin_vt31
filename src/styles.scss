@@ -1,0 +1,377 @@
+/* Сброс */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Переменные с гаражным колоритом + новые для вывески */
+:root {
+  --metal-dark: #2c2c2c;
+  --metal-light: #3a3a3a;
+  --rust: #b85c3a;
+  --oil: #2b1e0f;
+  --work-light: #f5e6d3;
+  --tool-yellow: #e3b23c;
+  --border-rust: #a6522f;
+  --font-main: 'Rubik', 'PT Sans', system-ui, sans-serif;
+  --font-alt: 'PT Serif', 'Times New Roman', serif;
+  --shadow-ragged: 3px 3px 0 rgba(0,0,0,0.2);
+
+  /* Новые цвета из материала для вывески */
+  --b2: #ffff00;
+  --y: #ffce1b;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--metal-dark);
+  color: #d4d4d4;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: 
+    linear-gradient(45deg, #2f2f2f 25%, #3a3a3a 25%, #3a3a3a 50%, #2f2f2f 50%, #2f2f2f 75%, #3a3a3a 75%);
+  background-size: 40px 40px;
+  position: relative;
+}
+
+/* Потёртости на фоне */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(180, 80, 40, 0.05) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+
+
+/* ----- НОВАЯ ВЫВЕСКА (КРУПНАЯ, СОВРЕМЕННАЯ) ----- */
+.garage-sign {
+  font-family: 'Roboto', 'Inter', sans-serif;  /* как в проекте */
+  font-size: 3.5rem;                           /* крупный размер */
+  font-weight: 900;                             /* максимальная жирность */
+  text-transform: uppercase;
+  letter-spacing: 8px;                          /* разреженные буквы */
+  color: var(--b2, #000000);                     /* тёмный цвет */
+  background: transparent;
+  padding: 0.5rem 1rem 1rem;                     /* снизу место для полосы */
+  margin: 0 0 1rem 0;                             /* отступ снизу */
+  display: inline-block;                          /* чтобы полоса не на всю ширину */
+  position: relative;
+  text-shadow: 4px 4px 0 rgba(255, 206, 27, 0.3); /* жёлтая тень */
+  border-bottom: 4px solid transparent;           /* запас для плавности */
+  transition: border-color 0.2s ease;
+}
+
+/* Жёлтая полоса снизу (как у ссылок в меню) */
+.garage-sign::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--y, #ffce1b);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+  box-shadow: 0 0 10px var(--y, #ffce1b);
+}
+
+/* При наведении полоса выезжает */
+.garage-sign:hover::after {
+  transform: scaleX(1);
+}
+
+/* Эффект для иконок (если обёрнуты в span) */
+.garage-sign span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.garage-sign:hover span {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Навигация — грубоватые кнопки с крутящимся колесом */
+nav ul {
+  display: flex;
+  gap: 0.8rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-family: var(--font-alt);
+  color: var(--work-light);
+  text-decoration: none;
+  padding: 0.5rem 2.2rem 0.5rem 1.2rem;
+  background: var(--metal-dark);
+  border: 2px solid var(--rust);
+  box-shadow: 2px 2px 0 var(--oil);
+  transition: all 0.1s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+/* Псевдоэлемент для колеса (шестерёнка) */
+nav a::after {
+  content: '⚙';
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  display: inline-block;
+}
+
+/* При наведении колесо появляется и крутится */
+nav a:hover::after {
+  opacity: 1;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+nav a:hover {
+  background: var(--rust);
+  border-color: var(--tool-yellow);
+  box-shadow: 3px 3px 0 var(--tool-yellow);
+  transform: translate(-1px, -1px);
+  color: #f5eeee;
+}
+
+nav a.active {
+  background: var(--tool-yellow);
+  border-color: var(--oil);
+  color: var(--metal-dark);
+  box-shadow: inset 2px 2px 0 var(--oil);
+}
+
+/* ----- ОСНОВНОЙ КОНТЕНТ (ВЕРСТАК) ----- */
+main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  width: 90%;
+  background: #4a4a4a;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(255, 200, 120, 0.05) 25%, rgba(255, 200, 120, 0.05) 26%, transparent 27%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(255, 200, 120, 0.05) 25%, rgba(255, 200, 120, 0.05) 26%, transparent 27%, transparent);
+  background-size: 50px 50px;
+  border: 4px solid var(--rust);
+  box-shadow: inset 0 0 20px var(--oil), 5px 5px 0 rgba(0,0,0,0.5);
+  position: relative;
+}
+
+/* Уголки — как на ящике с инструментами */
+main::before,
+main::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--tool-yellow);
+  opacity: 0.4;
+}
+
+main::before {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+}
+
+main::after {
+  bottom: 10px;
+  right: 10px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Стили для текстового содержимого внутри main */
+main h1, main h2, main h3 {
+  font-family: var(--font-alt);
+  color: var(--work-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-left: 6px solid var(--rust);
+  padding-left: 1rem;
+  margin: 1.5rem 0 1rem;
+  text-shadow: 2px 2px 0 var(--oil);
+  position: relative;
+}
+
+main h1::after, main h2::after, main h3::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100px;
+  height: 2px;
+  background: var(--tool-yellow);
+  box-shadow: 0 0 5px var(--tool-yellow);
+}
+
+main p {
+  color: #c0c0c0;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Списки с маркерами-ключами */
+main ul, main ol {
+  margin: 1rem 0 1rem 2rem;
+  color: #c0c0c0;
+}
+
+main ul li {
+  list-style-type: none;
+  position: relative;
+  padding-left: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+main ul li::before {
+  content: '🔧';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.2rem;
+  filter: drop-shadow(0 0 2px var(--tool-yellow));
+}
+
+/* Карточки курсов (если используются) */
+.course-card {
+  background: var(--metal-dark);
+  border: 2px solid var(--rust);
+  padding: 1.2rem;
+  margin: 1rem 0;
+  box-shadow: 4px 4px 0 var(--oil);
+  position: relative;
+  transition: 0.2s;
+}
+
+.course-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--tool-yellow);
+  border-color: var(--tool-yellow);
+}
+
+/* Имитация заклёпок по углам карточки */
+.course-card::before,
+.course-card::after,
+.course-card .corner {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--tool-yellow);
+  border-radius: 50%;
+  box-shadow: 0 0 5px var(--tool-yellow);
+}
+
+.course-card::before { top: 5px; left: 5px; }
+.course-card::after { top: 5px; right: 5px; }
+.course-card .corner { bottom: 5px; left: 5px; } /* потребуется дополнительный элемент в HTML */
+
+/* Кнопки (например, "Записаться") */
+button, .button {
+  background: var(--rust);
+  border: none;
+  color: #000;
+  font-family: var(--font-alt);
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--tool-yellow);
+  box-shadow: 3px 3px 0 var(--oil);
+  cursor: pointer;
+  transition: 0.1s;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+button:hover, .button:hover {
+  background: var(--tool-yellow);
+  border-color: var(--rust);
+  box-shadow: 4px 4px 0 var(--oil);
+  transform: translate(-1px, -1px);
+}
+
+/* Таблицы (для расписания) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: var(--metal-dark);
+  border: 2px solid var(--rust);
+}
+
+th {
+  background: var(--rust);
+  color: #000;
+  font-family: var(--font-alt);
+  padding: 0.7rem;
+  text-transform: uppercase;
+  border: 1px solid var(--oil);
+}
+
+td {
+  padding: 0.5rem;
+  border: 1px solid var(--oil);
+  color: #c0c0c0;
+}
+
+tr:hover td {
+  background: rgba(180, 80, 40, 0.2);
+}
+
+/* ----- ПОДВАЛ ----- */
+footer {
+  background: var(--metal-dark);
+  padding: 1.2rem;
+  border-top: 3px dashed var(--rust);
+  text-align: center;
+  color: #b0b0b0;
+  margin-top: auto;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  box-shadow: inset 0 8px 8px -8px var(--oil);
+}
+
+footer::before {
+  content: '⛽ Сделано в гараже ⚙️';
+  display: block;
+  font-family: var(--font-alt);
+  color: var(--tool-yellow);
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+  opacity: 0.8;
+}
+
+footer::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 4px;
+  background: radial-gradient(circle, var(--oil) 0%, transparent 80%);
+  filter: blur(2px);
+}

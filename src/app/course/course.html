@@ -1,0 +1,28 @@
+<div *ngIf="course; else notFound" class="course-detail">
+  <h2>{{ course.title }}</h2>
+  <img [src]="course.image" [alt]="course.title" class="course-image">
+  <p>{{ course.description }}</p>
+
+  <div *ngIf="showDetails" class="details">
+    <p>Категория: {{ course.category }}</p>
+    <p>Цена: {{ course.price }}</p>
+    <p>Рейтинг: ★ {{ course.rating }}</p>
+  </div>
+
+  <button (click)="toggleDetails()">
+    {{ showDetails ? 'Скрыть детали' : 'Показать детали' }}
+  </button>
+
+  <div class="navigation">
+    <label for="courseIdInput">Введите ID курса:</label>
+    <input id="courseIdInput" #idInput type="text" [value]="courseId">
+    <button (click)="changeCourseId(idInput.value)">Перейти</button>
+  </div>
+
+  <!-- ng-content для демонстрации методов, связанных с контентом -->
+  <ng-content></ng-content>
+</div>
+
+<ng-template #notFound>
+  <p>Курс с ID {{ courseId }} не найден.</p>
+</ng-template>

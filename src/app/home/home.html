@@ -1,0 +1,79 @@
+<div class="info-stand">
+  <h1>Приветствуем вас в виртуальной автомастерской!</h1>
+  <p>Не хотите переплачивать за простые работы в автосервисе? Научитесь делать их сами! Мы проведём вас от азов до уверенного ремонта своими руками. Удобный онлайн-формат, понятные видео и поддержка экспертов — всё, чтобы вы стали мастером для своего авто.</p>
+  <img src="https://png.pngtree.com/png-vector/20220701/ourmid/pngtree-auto-mechanic-car-repair-circle-retro-worker-vehicle-man-vector-png-image_19019672.png" alt="Work Logo" class="work-logo">
+</div>
+
+<!-- Компонент списка курсов (из ЛР №3) -->
+<app-course-list></app-course-list>
+
+<!-- Реализация чата комментариев с различными видами привязок -->
+<!-- Привязка к классу CSS (6) и стилю (7) на контейнере -->
+<div class="chat-container"
+     [class.highlight]="isHighlighted"
+     [style.borderColor]="commentColor">
+
+  <h3>Чат комментариев</h3>
+
+  <!-- Форма добавления комментария -->
+  <div class="form-group">
+    <label>Автор:</label>
+    <!-- Привязка свойства DOM (2), двусторонняя привязка (4), привязка к атрибуту (5) -->
+    <input type="text"
+           [placeholder]="authorPlaceholder"
+           [(ngModel)]="newCommentAuthor"
+           [attr.maxlength]="maxLength"
+           class="form-control">
+  </div>
+
+  <div class="form-group">
+    <label>Комментарий:</label>
+    <input type="text"
+           [placeholder]="textPlaceholder"
+           [(ngModel)]="newCommentText"
+           [attr.maxlength]="maxLength"
+           class="form-control">
+  </div>
+
+  <!-- Привязка метода к событию (3) и привязка свойства disabled (односторонняя) -->
+  <button (click)="addComment()"
+          [disabled]="!newCommentAuthor || !newCommentText">
+    Добавить комментарий
+  </button>
+
+  <!-- Управление оформлением (дополнительные привязки) -->
+  <div class="controls">
+    <label>
+      <!-- Двусторонняя привязка для флага isHighlighted (4) -->
+      <input type="checkbox" [(ngModel)]="isHighlighted"> Выделить чат
+    </label>
+    <label>
+      Цвет рамки:
+      <!-- Двусторонняя привязка для цвета (4) -->
+      <select [(ngModel)]="commentColor">
+        <option value="#333">Черный</option>
+        <option value="white">Белый</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Список комментариев -->
+  <div class="comments-list">
+    <!-- Цикл *ngFor для отображения комментариев, привязка стиля (7) -->
+    <div *ngFor="let comment of comments" class="comment-item"
+         [style.color]="commentColor">
+
+      <!-- Привязка элемента DOM через интерполяцию (1) -->
+      <p><strong>{{ comment.author }}</strong> <span>{{ comment.date | date:'short' }}</span></p>
+
+      <!-- Привязка свойства innerHTML (односторонняя) (2) -->
+      <p [innerHTML]="comment.text"></p>
+    </div>
+  </div>
+
+  <!-- Привязка к атрибуту title (5) -->
+  <p [attr.title]="'Всего комментариев: ' + comments.length">
+    Всего комментариев: {{ comments.length }}
+  </p>
+
+</div> <!-- Закрытие контейнера чата -->

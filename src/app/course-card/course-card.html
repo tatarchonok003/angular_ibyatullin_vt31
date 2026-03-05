@@ -1,0 +1,11 @@
+<div class="course-card" [ngClass]="cardClass" [ngStyle]="cardStyle">
+  <img [src]="course.image" [alt]="course.title" class="course-image">
+  <h3 class="course-title">{{ course.title }}</h3>
+  <p class="course-description">{{ course.description }}</p>
+  <div class="course-footer">
+    <span class="course-price">{{ course.price }}</span>
+    <span class="course-rating" [ngStyle]="{color: course.rating >= 4.5 ? 'gold' : '#666'}">
+      ★ {{ course.rating }}
+    </span>
+  </div>
+</div>
